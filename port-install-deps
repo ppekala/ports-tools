@@ -1,4 +1,14 @@
 #!/bin/sh
+readonly PORTSDIR=${PORTSDIR:-/usr/ports}
+
+if [ "$1" ]; then
+	if [ ! -d "$PORTSDIR/$1" ]; then
+		echo "===> No such port: $1" >&2
+		exit 1
+	fi
+
+	cd "$PORTSDIR/$1"
+fi
 
 if [ ! "$(make -V PKGNAME 2>/dev/null)" ]; then
 	echo "===> This is not port directory" >&2
@@ -24,7 +34,7 @@ for port in $needed; do
 	missing="$missing $port"
 done
 
-if [ -z $missing ]; then
+if [ -z "$missing" ]; then
 	echo "===> All needed dependencies are already installed."
 	exit 0
 fi
